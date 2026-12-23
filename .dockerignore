@@ -1,0 +1,7 @@
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.git/
+wwwroot/images/certificates/Certificate/

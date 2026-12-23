@@ -1,0 +1,615 @@
+@model PortfolioApp.Models.PortfolioViewModel
+@{
+    ViewData["Title"] = "Swarupanand Bajbalkar — AIML Developer";
+    var skillGroups = Model.Skills.GroupBy(s => s.Category).ToList();
+    var certGroups = Model.Certificates.GroupBy(c => c.Category).ToList();
+}
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero" style="background: var(--black);">
+    <div class="hero">
+        <div class="hero-left">
+
+            <div class="hero-status">
+                <span class="hero-status-dot"></span>
+                Open to work · Kolhapur, India
+            </div>
+
+            <h1 class="hero-name">
+                Swarupanand<br />
+                <em class="hero-name-accent">Bajbalkar.</em>
+            </h1>
+
+            <p class="hero-tagline">
+                I'm a <strong>final-year Computer Engineering student</strong> at DKTE specializing in AI &amp; ML.
+                I build things that actually work — from hybrid ML platforms and full-stack ASP.NET/React apps to Flutter mobile tools.
+                Interned at SunBeam InfoTech &amp; EduSkills Academy; now focused on placements &amp; shipping real software.
+            </p>
+
+            <div class="hero-typing-row">
+                <span class="hero-typing-label">Currently learning →</span>
+                <span class="hero-typing-word" id="typing-word"></span>
+                <span class="hero-typing-cursor"></span>
+            </div>
+
+            <div class="hero-actions">
+                <a href="#projects" class="btn btn-lime">
+                    <i class="fas fa-arrow-down"></i> See My Work
+                </a>
+                <a href="#resumes" class="btn btn-outline-lime">
+                    <i class="fas fa-file-alt"></i> Resumes
+                </a>
+                <a href="https://github.com/Swarupanand05" target="_blank" class="btn btn-ghost">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/swarupanand-bajbalkar-65559a2a2/" target="_blank" class="btn btn-ghost">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+            </div>
+
+            <div class="hero-facts">
+                <div class="hero-fact">
+                    <div class="hero-fact-num"><span data-counter="75">0</span><sup>+</sup></div>
+                    <div class="hero-fact-label">LeetCode</div>
+                </div>
+                <div class="hero-fact">
+                    <div class="hero-fact-num"><span data-counter="100">0</span><sup>+</sup></div>
+                    <div class="hero-fact-label">CodeChef</div>
+                </div>
+                <div class="hero-fact">
+                    <div class="hero-fact-num"><span data-counter="5">0</span><sup>+</sup></div>
+                    <div class="hero-fact-label">Hackathons</div>
+                </div>
+                <div class="hero-fact">
+                    <div class="hero-fact-num"><span data-counter="@Model.Projects.Count">0</span></div>
+                    <div class="hero-fact-label">Projects</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-right">
+            <div class="hero-photo-wrap">
+                <img src="/images/profile.png" alt="Swarupanand Bajbalkar" class="hero-photo" />
+                <div class="hero-photo-frame"></div>
+                <div class="hero-photo-tag">
+                    <strong>Swarupanand Bajbalkar</strong>
+                    <span>B.Tech CSE-AIML · <span class="tag-lime">DKTE</span> · Batch 2027</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+    <div class="section">
+        <span class="eyebrow fade-in">About Me</span>
+        <h2 class="section-heading fade-in">A quick intro<br /><em>before we get into the work.</em></h2>
+
+        <div class="about-layout">
+            <div class="about-text fade-in">
+                <p>
+                    Hey — I'm Swarupanand, a <strong>final-year Computer Engineering student specializing in AI &amp; Machine Learning</strong>
+                    at DKTE Society's Textile &amp; Engineering Institute, Ichalkaranji (Kolhapur, Maharashtra). Graduating in 2027.
+                </p>
+                <p>
+                    I'm genuinely interested in how machines learn and how good software gets built. That's why I spent time
+                    interning at <strong>SunBeam InfoTech in Karad</strong>, where I built a real ASP.NET MVC application used for
+                    tracking student performance — not a dummy project, but actual working software.
+                </p>
+                <p>
+                    When I'm not coding, I'm solving problems on <a href="https://leetcode.com" target="_blank">LeetCode</a> and
+                    CodeChef (75+ and 100+ problems respectively), or competing in national-level hackathons. I've also earned
+                    certifications from Google Cloud, IBM SkillsBuild, OpenAI Academy × NxtWave, HackerRank, NPTEL (IIT Kharagpur),
+                    and Spoken Tutorial (IIT Bombay).
+                </p>
+                <p>
+                    I speak English, Marathi, and Hindi. I work well in teams and I take deadlines seriously.
+                    Looking for opportunities where I can contribute and grow at the same time.
+                </p>
+            </div>
+
+            <div class="about-sidebar fade-in fade-in-delay-1">
+                <div class="about-edu-heading">Education</div>
+                <div class="edu-list">
+                    <div class="edu-row">
+                        <div class="edu-year">2023 – 2027</div>
+                        <div class="edu-info">
+                            <strong>B.Tech — CSE (AIML)</strong>
+                            <span>DKTE, Ichalkaranji</span>
+                        </div>
+                    </div>
+                    <div class="edu-row">
+                        <div class="edu-year">2022 – 2023</div>
+                        <div class="edu-info">
+                            <strong>Class XII · CBSE</strong>
+                            <span>JNV Solapur</span>
+                        </div>
+                    </div>
+                    <div class="edu-row">
+                        <div class="edu-year">2020 – 2021</div>
+                        <div class="edu-info">
+                            <strong>Class X · CBSE</strong>
+                            <span>JNV Solapur</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-links">
+                    <a href="https://github.com/Swarupanand05" target="_blank" class="btn btn-ghost btn-sm">
+                        <i class="fab fa-github"></i> GitHub
+                    </a>
+                    <a href="https://www.linkedin.com/in/swarupanand-bajbalkar-65559a2a2/" target="_blank" class="btn btn-ghost btn-sm">
+                        <i class="fab fa-linkedin"></i> LinkedIn
+                    </a>
+                    <a href="mailto:spb05092004@gmail.com" class="btn btn-ghost btn-sm">
+                        <i class="fas fa-envelope"></i> Email
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<section id="skills">
+    <div class="section">
+        <span class="eyebrow fade-in">Skills & Tools</span>
+        <h2 class="section-heading fade-in">What I actually <em>know how to use.</em></h2>
+        <p class="section-sub fade-in">
+            Picked these up through coursework, projects, and a lot of late nights debugging.
+        </p>
+
+        <div class="skills-wrap">
+            <div class="skills-category-grid fade-in">
+                <!-- Languages -->
+                <div class="skill-cat-block">
+                    <div class="skill-cat-label">Languages</div>
+                    <div class="skill-items">
+                        @foreach (var s in Model.Skills.Where(x => x.Category == "Languages"))
+                        {
+                            <div class="skill-item">
+                                <div class="skill-item-header">
+                                    <div class="skill-item-name">
+                                        <span class="skill-item-dot"></span>
+                                        @s.Name
+                                    </div>
+                                    <span class="skill-pct">@s.Percentage<small>%</small></span>
+                                </div>
+                                <div class="skill-bar-track">
+                                    <div class="skill-bar-fill" data-pct="@s.Percentage"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <!-- Frameworks -->
+                <div class="skill-cat-block">
+                    <div class="skill-cat-label">Frameworks</div>
+                    <div class="skill-items">
+                        @foreach (var s in Model.Skills.Where(x => x.Category == "Frameworks"))
+                        {
+                            <div class="skill-item">
+                                <div class="skill-item-header">
+                                    <div class="skill-item-name">
+                                        <span class="skill-item-dot"></span>
+                                        @s.Name
+                                    </div>
+                                    <span class="skill-pct">@s.Percentage<small>%</small></span>
+                                </div>
+                                <div class="skill-bar-track">
+                                    <div class="skill-bar-fill" data-pct="@s.Percentage"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <!-- Databases -->
+                <div class="skill-cat-block">
+                    <div class="skill-cat-label">Databases</div>
+                    <div class="skill-items">
+                        @foreach (var s in Model.Skills.Where(x => x.Category == "Databases"))
+                        {
+                            <div class="skill-item">
+                                <div class="skill-item-header">
+                                    <div class="skill-item-name">
+                                        <span class="skill-item-dot"></span>
+                                        @s.Name
+                                    </div>
+                                    <span class="skill-pct">@s.Percentage<small>%</small></span>
+                                </div>
+                                <div class="skill-bar-track">
+                                    <div class="skill-bar-fill" data-pct="@s.Percentage"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+                <!-- AI/ML -->
+                <div class="skill-cat-block">
+                    <div class="skill-cat-label">AI / ML</div>
+                    <div class="skill-items">
+                        @foreach (var s in Model.Skills.Where(x => x.Category == "AI/ML"))
+                        {
+                            <div class="skill-item">
+                                <div class="skill-item-header">
+                                    <div class="skill-item-name">
+                                        <span class="skill-item-dot"></span>
+                                        @s.Name
+                                    </div>
+                                    <span class="skill-pct">@s.Percentage<small>%</small></span>
+                                </div>
+                                <div class="skill-bar-track">
+                                    <div class="skill-bar-fill" data-pct="@s.Percentage"></div>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="tools-row fade-in">
+                <div class="tool-chip">Git & GitHub</div>
+                <div class="tool-chip">VS Code</div>
+                <div class="tool-chip">Visual Studio</div>
+                <div class="tool-chip">Google Colab</div>
+                <div class="tool-chip">Postman</div>
+                <div class="tool-chip">Docker</div>
+                <div class="tool-chip">Vite</div>
+                <div class="tool-chip">Tailwind CSS</div>
+                <div class="tool-chip">EF Core</div>
+                <div class="tool-chip">Hibernate</div>
+                <div class="tool-chip">SignalR</div>
+                <div class="tool-chip">WebRTC</div>
+                <div class="tool-chip">Firebase</div>
+                <div class="tool-chip">Matplotlib</div>
+                <div class="tool-chip">Angular</div>
+                <div class="tool-chip">REST APIs</div>
+                <div class="tool-chip">OOP</div>
+                <div class="tool-chip">DSA</div>
+                <div class="tool-chip">MVC Pattern</div>
+                <div class="tool-chip">SSMS</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ PROJECTS ═══════════ -->
+<section id="projects">
+    <div class="section">
+        <span class="eyebrow fade-in">Projects</span>
+        <h2 class="section-heading fade-in">Things I've built<br /><em>that I'm proud of.</em></h2>
+        <p class="section-sub fade-in">
+            These aren't tutorial projects — each one solved a real problem.
+        </p>
+
+        <div class="projects-list fade-in">
+            @foreach (var (project, idx) in Model.Projects.Select((p, i) => (p, i)))
+            {
+                <div class="project-row">
+                    <div class="project-num">0@(idx + 1)</div>
+                    <div class="project-body">
+                        <div class="project-title">@project.Title</div>
+                        <div class="project-desc">@project.Description</div>
+                        <div class="project-stack">
+                            @foreach (var tech in project.Technologies)
+                            {
+                                <span class="stack-tag">@tech</span>
+                            }
+                        </div>
+                    </div>
+                    <div class="project-side">
+                        @if (project.GradientClass == "gradient-purple")
+                        {
+                            <span class="project-badge badge-aiml">AI/ML</span>
+                        }
+                        else if (project.GradientClass == "gradient-blue")
+                        {
+                            <span class="project-badge badge-fullstack">Full-Stack</span>
+                        }
+                        else
+                        {
+                            <span class="project-badge badge-web">Web App</span>
+                        }
+                        @if (project.LiveUrl != null)
+                        {
+                            <a href="@project.LiveUrl" target="_blank" rel="noopener noreferrer" class="project-link-icon project-link-live" title="Open Live Demo">
+                                <i class="fas fa-external-link-alt"></i> Live →
+                            </a>
+                        }
+                        @if (project.GithubUrl != null)
+                        {
+                            <a href="@project.GithubUrl" target="_blank" rel="noopener noreferrer" class="project-link-icon" title="View on GitHub">
+                                <i class="fab fa-github"></i> GitHub →
+                            </a>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section id="experience">
+    <div class="section">
+        <span class="eyebrow fade-in">Experience & Achievements</span>
+        <h2 class="section-heading fade-in">Where I've worked,<br /><em>what I've won.</em></h2>
+
+        <div class="experience-layout">
+            <!-- Internship -->
+            <div class="exp-block fade-in">
+                <div class="timeline">
+                    @foreach (var exp in Model.Experiences)
+                    {
+                        <div class="timeline-item">
+                            <div class="timeline-marker"></div>
+                            <div class="timeline-content">
+                                <div class="exp-company-header">
+                                    <div>
+                                        <div class="exp-role">@exp.Role</div>
+                                        <div class="exp-company">@exp.Company</div>
+                                    </div>
+                                    <div class="exp-meta">
+                                        <span class="exp-duration">@exp.Duration</span>
+                                        <span class="exp-type">@exp.Type</span>
+                                    </div>
+                                </div>
+                                <div class="exp-points">
+                                    @foreach (var h in exp.Highlights)
+                                    {
+                                        <div class="exp-point">
+                                            <span class="exp-point-bullet"></span>
+                                            <span>@h</span>
+                                        </div>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Achievements -->
+            <div class="achievements-col fade-in fade-in-delay-1">
+                <div class="ach-heading">Competitive &amp; Academic</div>
+                <div class="ach-list">
+                    @foreach (var ach in Model.Achievements)
+                    {
+                        <div class="ach-item">
+                            <span class="ach-icon">@ach.Icon</span>
+                            <div class="ach-text">
+                                <div class="ach-title">@ach.Title</div>
+                                <div class="ach-detail">@ach.Detail</div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ CERTIFICATES ═══════════ -->
+<section id="certificates">
+    <div class="section">
+        <span class="eyebrow fade-in">Certifications</span>
+        <h2 class="section-heading fade-in">Proof of work —<br /><em>certificates & badges.</em></h2>
+
+        <div class="cert-controls fade-in">
+            <div class="cert-filters">
+                <button class="cert-filter-pill active" data-filter="all" id="cert-filter-all">All</button>
+                @foreach (var cat in certGroups)
+                {
+                    <button class="cert-filter-pill" data-filter="@cat.Key">@cat.Key</button>
+                }
+            </div>
+            <span class="cert-count" id="cert-visible-count">@Model.Certificates.Count certificates</span>
+        </div>
+
+        <div class="certs-grid fade-in" id="certs-grid">
+            @foreach (var cert in Model.Certificates)
+            {
+                <div class="cert-card" data-category="@cert.Category">
+                    <div class="cert-thumb">
+                        @if (!string.IsNullOrEmpty(cert.ImageFile))
+                        {
+                            <img src="/images/certificates/@cert.ImageFile"
+                                 alt="@cert.Title"
+                                 class="cert-img"
+                                 loading="lazy"
+                                 onerror="this.parentElement.style.background='#1c1c1c'" />
+                            <div class="cert-overlay">
+                                <button class="cert-action-btn"
+                                        onclick="openLightbox('/images/certificates/@cert.ImageFile', '@cert.Title')">
+                                    <i class="fas fa-expand-alt"></i> View
+                                </button>
+                                @if (cert.PdfFile != null)
+                                {
+                                    <a href="/images/certificates/@cert.PdfFile"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="cert-action-btn">
+                                        <i class="fas fa-file-pdf"></i> PDF
+                                    </a>
+                                }
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="cert-pdf-placeholder">
+                                <i class="fas fa-file-pdf cert-pdf-icon"></i>
+                                <span class="cert-pdf-label">@(cert.CredentialNote ?? "Verified PDF Credential")</span>
+                            </div>
+                            <div class="cert-overlay">
+                                @if (cert.PdfFile != null)
+                                {
+                                    <a href="/images/certificates/@cert.PdfFile"
+                                       target="_blank"
+                                       rel="noopener noreferrer"
+                                       class="cert-action-btn">
+                                        <i class="fas fa-external-link-alt"></i> Open PDF
+                                    </a>
+                                }
+                            </div>
+                        }
+                    </div>
+                    <div class="cert-info">
+                        <span class="cert-tag">@cert.Category</span>
+                        <div class="cert-name">@cert.Title</div>
+                        <div class="cert-issuer">@cert.Issuer</div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ RESUMES ═══════════ -->
+<section id="resumes">
+    <div class="section">
+        <span class="eyebrow fade-in">Resumes</span>
+        <h2 class="section-heading fade-in">Pick the version<br /><em>that fits the role.</em></h2>
+        <p class="section-sub fade-in">
+            Two tailored one-page resumes — one focused on AI/ML &amp; Agentic AI, and one on Full-Stack .NET &amp; Software Engineering.
+        </p>
+
+        <div class="resumes-grid fade-in">
+            @foreach (var resume in Model.Resumes)
+            {
+                var pdfPath = $"/files/{resume.FileName}";
+                <article class="resume-card">
+                    <div class="resume-card-top">
+                        <span class="project-badge @(resume.Badge == "AI / ML" ? "badge-aiml" : "badge-fullstack")">@resume.Badge</span>
+                        <span class="resume-updated">@resume.Updated</span>
+                    </div>
+
+                    <div class="resume-icon-row">
+                        <div class="resume-pdf-icon"><i class="fas fa-file-pdf"></i></div>
+                        <div>
+                            <h3 class="resume-title">@resume.Title</h3>
+                            <div class="resume-focus">@resume.RoleFocus</div>
+                        </div>
+                    </div>
+
+                    <p class="resume-desc">@resume.Description</p>
+
+                    <div class="project-stack resume-tags">
+                        @foreach (var tag in resume.Highlights)
+                        {
+                            <span class="stack-tag">@tag</span>
+                        }
+                    </div>
+
+                    <div class="resume-actions">
+                        <button type="button"
+                                class="btn btn-lime btn-sm"
+                                onclick="openPdfPreview('@pdfPath', '@resume.Title')">
+                            <i class="fas fa-eye"></i> Preview
+                        </button>
+                        <a href="@pdfPath" target="_blank" rel="noopener noreferrer" class="btn btn-outline-lime btn-sm">
+                            <i class="fas fa-external-link-alt"></i> Open PDF
+                        </a>
+                        <a href="@pdfPath" download="@resume.FileName" class="btn btn-ghost btn-sm">
+                            <i class="fas fa-download"></i> Download
+                        </a>
+                    </div>
+                </article>
+            }
+        </div>
+    </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+    <div class="section">
+        <span class="eyebrow fade-in">Contact</span>
+        <h2 class="section-heading fade-in">Let's talk —<br /><em>I don't bite.</em></h2>
+
+        <div class="contact-layout">
+            <div class="contact-left fade-in">
+                <p class="contact-intro">
+                    Whether you have a <strong>job opportunity, internship, project collab</strong>, or
+                    just want to talk about AI — my inbox is open. I try to reply within a day.
+                </p>
+
+                <div class="contact-links">
+                    <a href="mailto:spb05092004@gmail.com" class="contact-link-row">
+                        <div class="contact-link-icon"><i class="fas fa-envelope"></i></div>
+                        <div>
+                            <span class="contact-link-label">Email</span>
+                            <span class="contact-link-val">spb05092004@gmail.com</span>
+                        </div>
+                    </a>
+                    <a href="tel:+919168531107" class="contact-link-row">
+                        <div class="contact-link-icon"><i class="fas fa-phone"></i></div>
+                        <div>
+                            <span class="contact-link-label">Mobile</span>
+                            <span class="contact-link-val">+91 9168531107</span>
+                        </div>
+                    </a>
+                    <a href="https://www.linkedin.com/in/swarupanand-bajbalkar-65559a2a2/" target="_blank" class="contact-link-row">
+                        <div class="contact-link-icon"><i class="fab fa-linkedin-in"></i></div>
+                        <div>
+                            <span class="contact-link-label">LinkedIn</span>
+                            <span class="contact-link-val">swarupanand-bajbalkar</span>
+                        </div>
+                    </a>
+                    <a href="https://github.com/Swarupanand05" target="_blank" class="contact-link-row">
+                        <div class="contact-link-icon"><i class="fab fa-github"></i></div>
+                        <div>
+                            <span class="contact-link-label">GitHub</span>
+                            <span class="contact-link-val">Swarupanand05</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="contact-open-tag">
+                    <span class="open-dot"></span>
+                    Open to internships, full-time roles &amp; project collaborations
+                </div>
+            </div>
+
+            <div class="contact-form-block fade-in fade-in-delay-1">
+                <form id="contact-form" class="contact-form">
+                    <div class="form-row">
+                        <div class="form-field">
+                            <label class="form-label" for="f-name">Your Name</label>
+                            <input class="form-input" id="f-name" name="Name" type="text" placeholder="Rahul Sharma" required />
+                        </div>
+                        <div class="form-field">
+                            <label class="form-label" for="f-email">Email</label>
+                            <input class="form-input" id="f-email" name="Email" type="email" placeholder="rahul@company.com" required />
+                        </div>
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label" for="f-subject">What's this about?</label>
+                        <input class="form-input" id="f-subject" name="Subject" type="text" placeholder="Internship opportunity / Project / Just saying hi" required />
+                    </div>
+                    <div class="form-field">
+                        <label class="form-label" for="f-msg">Message</label>
+                        <textarea class="form-textarea" id="f-msg" name="Message" rows="5" placeholder="Tell me a bit more..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-lime btn-wide" id="submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <div id="form-feedback" class="form-feedback"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

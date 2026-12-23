@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Swarupanand Bajbalkar — Final-year B.Tech CSE-AIML student at DKTE. Building AI systems, full-stack apps, and ML solutions. Open to opportunities." />
+    <meta name="keywords" content="Swarupanand Bajbalkar, AIML, portfolio, DKTE, ASP.NET, Python, Machine Learning, final year" />
+    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Swarupanand Bajbalkar" />
+    <link rel="canonical" href="https://swarupanand.dev" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="Swarupanand Bajbalkar — AIML Developer & Final Year Engineer" />
+    <meta property="og:description" content="Final-year B.Tech CSE-AIML at DKTE, Ichalkaranji. Building ML models, full-stack apps & AI systems. Interned at SunBeam InfoTech. Open to opportunities." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swarupanand.dev" />
+    <meta property="og:image" content="/images/profile.png" />
+    <meta property="og:site_name" content="Swarupanand Bajbalkar Portfolio" />
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Swarupanand Bajbalkar — AIML Developer" />
+    <meta name="twitter:description" content="Final-year B.Tech CSE-AIML. Building AI systems, full-stack web apps & ML models. Open to opportunities." />
+    <meta name="twitter:image" content="/images/profile.png" />
+    <title>@ViewData["Title"]</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+    <!-- NAV -->
+    <header>
+        <nav class="nav" id="site-nav">
+            <div class="nav-inner">
+                <div class="nav-wordmark">Swarupanand<em>.</em></div>
+                <div class="nav-links" id="nav-links">
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#skills" class="nav-link">Skills</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#experience" class="nav-link">Experience</a>
+                    <a href="#certificates" class="nav-link">Certificates</a>
+                    <a href="#resumes" class="nav-link">Resumes</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+                <a href="#contact" class="nav-hire">Hire Me</a>
+                <button class="nav-toggle" id="nav-toggle" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        @RenderBody()
+    </main>
+
+    <div class="section-divider"></div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-left">
+            <div class="footer-name">Swarupanand <em>Bajbalkar</em></div>
+            <div class="footer-copy">B.Tech CSE-AIML · DKTE · 2023–2027 · Kolhapur, India</div>
+        </div>
+        <div class="footer-socials">
+            <a href="https://github.com/Swarupanand05" target="_blank" class="footer-social" aria-label="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/swarupanand-bajbalkar-65559a2a2/" target="_blank" class="footer-social" aria-label="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="mailto:spb05092004@gmail.com" class="footer-social" aria-label="Email">
+                <i class="fas fa-envelope"></i>
+            </a>
+        </div>
+    </footer>
+
+    <!-- LIGHTBOX -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <button class="lb-close" onclick="closeLightbox()"><i class="fas fa-times"></i></button>
+        <div class="lb-body" onclick="event.stopPropagation()">
+            <img id="lb-img" src="" alt="" />
+            <p id="lb-title"></p>
+        </div>
+    </div>
+
+    <!-- PDF PREVIEW MODAL -->
+    <div id="pdf-modal" class="lightbox" onclick="closePdfPreview()">
+        <button class="lb-close" onclick="closePdfPreview()" aria-label="Close preview"><i class="fas fa-times"></i></button>
+        <div class="pdf-modal-body" onclick="event.stopPropagation()">
+            <div class="pdf-modal-header">
+                <span id="pdf-modal-title" class="pdf-modal-title"></span>
+                <a id="pdf-modal-open" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline-lime btn-sm">
+                    <i class="fas fa-external-link-alt"></i> Open in Tab
+                </a>
+            </div>
+            <iframe id="pdf-modal-frame" src="" title="Resume PDF Preview" class="pdf-modal-frame"></iframe>
+        </div>
+    </div>
+
+    <!-- Scroll to top -->
+    <button id="scroll-top-btn" class="scroll-top" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
