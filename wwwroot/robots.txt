@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://swarupanand.dev/sitemap.xml
+Sitemap: https://swarupanand-portfolio.onrender.com/sitemap.xml
